@@ -1,0 +1,63 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "iflow-mcp_ikoreyoshii-netbrain-mcp"
+version = "0.1.0"
+description = "NetBrain MCP - Network operations integration platform for Model Context Protocol"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [
+    {name = "IKoreyoshiI", email = "noreply@example.com"}
+]
+keywords = ["mcp", "network", "automation", "devops"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: System :: Networking",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+
+dependencies = [
+    "mcp[cli]>=1.8.1",
+    "asyncssh>=2.21.0",
+    "telnetlib3>=2.0.4",
+    "aiohttp>=3.8.0",
+    "scrapli>=2023.1.30",
+    "scrapli_community>=2023.1.30",
+    "cryptography>=41.0.0",
+    "pyyaml>=6.0.0",
+    "python-dateutil>=2.8.2",
+    "watchfiles>=0.18.0",
+    "fastapi>=0.115.0",
+    "jinja2>=3.1.2",
+    "uvicorn>=0.28.0",
+    "websockets>=11.0.3",
+    "python-multipart>=0.0.7",
+    "paramiko>=3.5.1",
+]
+
+[project.scripts]
+iflow-mcp-ikoreyoshii-netbrain-mcp = "main:main"
+
+[project.urls]
+Homepage = "https://github.com/IKoreyoshiI/NetBrain_MCP"
+Repository = "https://github.com/IKoreyoshiI/NetBrain_MCP"
+Issues = "https://github.com/IKoreyoshiI/NetBrain_MCP/issues"
+
+[tool.setuptools]
+py-modules = ["main", "server", "tool_manager", "network_devices", "device_connector", "mcp_resources", "template_system", "device_prompts", "topology_discovery_improved", "network_scanner"]
+
+[tool.setuptools.package-data]
+"*" = ["*.txt", "*.md", "*.json", "*.yaml", "*.yml"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["*", "templates/*"]

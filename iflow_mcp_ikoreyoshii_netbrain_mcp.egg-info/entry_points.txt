@@ -1,0 +1,2 @@
+[console_scripts]
+iflow-mcp-ikoreyoshii-netbrain-mcp = main:main
